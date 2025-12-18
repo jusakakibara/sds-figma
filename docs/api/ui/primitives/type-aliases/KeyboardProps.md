@@ -1,0 +1,11 @@
+[**SDS - API Reference**](../../../README.md)
+
+***
+
+[SDS - API Reference](../../../README.md) / [ui/primitives](../README.md) / KeyboardProps
+
+# Type Alias: KeyboardProps
+
+> **KeyboardProps** = `RACTextProps`
+
+Defined in: [src/ui/primitives/Fieldset/Fieldset.tsx:97](https://github.com/jusakakibara/sds-figma/blob/be440d804c525a0d5654900161988edbe9754575/src/ui/primitives/Fieldset/Fieldset.tsx#L97)

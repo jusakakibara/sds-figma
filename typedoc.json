@@ -1,0 +1,26 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "SDS - API Reference",
+  "entryPoints": [
+    "src/ui/primitives/index.ts",
+    "src/ui/layout/index.ts",
+    "src/ui/compositions/index.ts",
+    "src/ui/hooks/index.ts",
+    "src/ui/utils/index.ts",
+    "src/ui/icons/index.ts",
+    "src/data/index.ts"
+  ],
+  "tsconfig": "./tsconfig.json",
+  "plugin": ["typedoc-plugin-markdown"],
+  "out": "docs/api",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "hideGenerator": true,
+  "sort": ["source-order"],
+  "validation": {
+    "notExported": true,
+    "invalidLink": true
+  }
+}

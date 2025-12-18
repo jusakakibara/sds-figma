@@ -10,6 +10,9 @@
     "app:preview": "vite preview",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build --output-dir dist/storybook",
+    "docs:api": "typedoc",
+    "docs:components": "node scripts/docs/generate-components.mjs",
+    "docs:generate": "npm run docs:api && npm run docs:components",
     "build": "npm run app:build; npm run storybook:build",
     "script:dev-resources": "cd scripts/dev-resources; node --env-file=../../.env app.mjs; cd -;",
     "script:icons": "cd scripts/icons; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
@@ -49,6 +52,8 @@
     "react-aria-components": "^1.10.1",
     "react-dom": "^18.2.0",
     "storybook": "^8.6.12",
+    "typedoc": "^0.28.15",
+    "typedoc-plugin-markdown": "^4.9.0",
     "typescript": "^5.0.2",
     "vite": "^6.3.5"
   }

@@ -3,47 +3,48 @@ import React, {
   ForwardedRef,
   forwardRef,
 } from "react";
-import {
-  Button as RACButton,
-  Link as RACLink,
-  type ButtonProps as RACButtonProps,
-} from "react-aria-components";
+import { Button as RACButton, Link as RACLink } from "react-aria-components";
 
 export type AnchorOrButtonSharedProps = {
   children?: React.ReactNode;
-  href?: string;
 };
 
-export type AnchorOrButtonProps = (
-  | RACButtonProps
-  | ComponentPropsWithoutRef<typeof RACLink>
-) &
-  AnchorOrButtonSharedProps;
+type AnchorOnlyProps = AnchorOrButtonSharedProps &
+  ComponentPropsWithoutRef<typeof RACLink> & {
+    href: string;
+  };
+
+type ButtonOnlyProps = AnchorOrButtonSharedProps &
+  ComponentPropsWithoutRef<typeof RACButton> & {
+    href?: never;
+  };
+
+export type AnchorOrButtonProps = AnchorOnlyProps | ButtonOnlyProps;
 
 function isAnchorProps(
   props: AnchorOrButtonProps,
-): props is AnchorOrButtonSharedProps &
-  ComponentPropsWithoutRef<typeof RACLink> {
-  return "href" in props;
+): props is AnchorOnlyProps {
+  return props.href != null;
 }
 
 export const AnchorOrButton = forwardRef(function AnchorOrButton(
   props: AnchorOrButtonProps,
   ref: ForwardedRef<HTMLElement>,
 ) {
-  const { style, ...sharedProps } = props;
-  return isAnchorProps(props) ? (
-    <RACLink
-      {...sharedProps}
-      className={props.className}
-      ref={ref as React.ForwardedRef<HTMLAnchorElement>}
-    >
-      {props.children}
-    </RACLink>
-  ) : (
+  if (isAnchorProps(props)) {
+    return (
+      <RACLink
+        {...props}
+        ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+      >
+        {props.children}
+      </RACLink>
+    );
+  }
+
+  return (
     <RACButton
-      {...sharedProps}
-      className={props.className}
+      {...props}
       ref={ref as React.ForwardedRef<HTMLButtonElement>}
     >
       {props.children}

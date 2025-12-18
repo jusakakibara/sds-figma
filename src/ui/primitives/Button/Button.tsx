@@ -1,19 +1,53 @@
 import { clsx } from "clsx";
 import React, { ComponentPropsWithoutRef } from "react";
 import { Button as RACButton, Link as RACLink } from "react-aria-components";
-import { type AnchorOrButtonProps } from "utils";
 import "./button.css";
 
-export type ButtonProps = Omit<ButtonBaseProps, "variant"> & {
-  variant?: Exclude<
-    ButtonBaseProps["variant"],
-    "danger-primary" | "danger-subtle"
-  >;
+type ButtonLinkProps = Omit<
+  React.ComponentPropsWithoutRef<typeof RACLink>,
+  "children" | "className" | "href"
+> & {
+  href: string;
 };
+
+type ButtonButtonProps = Omit<
+  React.ComponentPropsWithoutRef<typeof RACButton>,
+  "children" | "className"
+> & {
+  /**
+   * Mantém compatibilidade com a API de `<button>`.
+   * (O `react-aria-components` já recebe `type`, mas esse campo não existe
+   * no modo link e precisa ficar restrito ao modo botão.)
+   */
+  type?: ComponentPropsWithoutRef<"button">["type"];
+  href?: undefined;
+};
+
+type ButtonVariant = "primary" | "neutral" | "subtle";
+type ButtonDangerVariant = "danger-primary" | "danger-subtle";
+
+type ButtonSharedProps = {
+  size?: "small" | "medium";
+  children?: React.ReactNode;
+  className?: string;
+};
+
+type ButtonAsLinkProps = ButtonSharedProps &
+  ButtonLinkProps & {
+    variant?: ButtonVariant;
+  };
+
+type ButtonAsButtonProps = ButtonSharedProps &
+  ButtonButtonProps & {
+    variant?: ButtonVariant;
+  };
+
+export type ButtonProps = ButtonAsLinkProps | ButtonAsButtonProps;
 export const Button = React.forwardRef(function Button(
-  { className, size = "medium", variant = "primary", ...props }: ButtonProps,
+  props: ButtonProps,
   ref: React.ForwardedRef<HTMLElement>,
 ) {
+  const { className, size = "medium", variant = "primary" } = props;
   const classNames = clsx(
     className,
     "button",
@@ -21,45 +55,77 @@ export const Button = React.forwardRef(function Button(
     `button-variant-${variant}`,
   );
 
-  const { style, ...sharedProps } = props;
+  if (props.href != null) {
+    const link = props as Extract<ButtonProps, { href: string }>;
+    // Removemos props internas (size/variant/className) antes de repassar para o RACLink.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const {
+      className: _omitClassName,
+      size: _omitSize,
+      variant: _omitVariant,
+      style: _omitStyle,
+      children,
+      href,
+      ...linkProps
+    } = link;
+    return (
+      <RACLink
+        href={href}
+        {...linkProps}
+        className={classNames}
+        ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+      >
+        {children}
+      </RACLink>
+    );
+  }
 
-  return isAnchorProps(props) ? (
-    <RACLink
-      {...sharedProps}
-      className={classNames}
-      ref={ref as React.ForwardedRef<HTMLAnchorElement>}
-    >
-      {props.children}
-    </RACLink>
-  ) : (
+  const button = props as Extract<ButtonProps, { href?: undefined }>;
+  // Removemos props internas (size/variant/className) antes de repassar para o RACButton.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const {
+    className: _omitClassName,
+    size: _omitSize,
+    variant: _omitVariant,
+    style: _omitStyle,
+    children,
+    href: _omitHref,
+    ...buttonProps
+  } = button;
+  return (
     <RACButton
-      {...sharedProps}
+      {...buttonProps}
       className={classNames}
       ref={ref as React.ForwardedRef<HTMLButtonElement>}
     >
-      {props.children}
+      {children}
     </RACButton>
   );
 });
 
-export type ButtonDangerProps = Omit<ButtonBaseProps, "variant"> & {
-  variant?: Exclude<
-    ButtonBaseProps["variant"],
-    "primary" | "subtle" | "neutral"
-  >;
-};
+type ButtonDangerAsLinkProps = ButtonSharedProps &
+  ButtonLinkProps & {
+    variant?: ButtonDangerVariant;
+  };
+
+type ButtonDangerAsButtonProps = ButtonSharedProps &
+  ButtonButtonProps & {
+    variant?: ButtonDangerVariant;
+  };
+
+export type ButtonDangerProps = ButtonDangerAsLinkProps | ButtonDangerAsButtonProps;
 /**
  * Only used for destructive actions
  */
 export const ButtonDanger = React.forwardRef(function Button(
-  {
+  props: ButtonDangerProps,
+  ref: React.ForwardedRef<HTMLElement>,
+) {
+  const {
     className,
     size = "medium",
     variant = "danger-primary",
-    ...props
-  }: ButtonDangerProps,
-  ref: React.ForwardedRef<HTMLElement>,
-) {
+  } = props;
   const classNames = clsx(
     className,
     "button",
@@ -67,44 +133,53 @@ export const ButtonDanger = React.forwardRef(function Button(
     `button-variant-${variant}`,
   );
 
-  const { style, ...sharedProps } = props;
+  if (props.href != null) {
+    const link = props as Extract<ButtonDangerProps, { href: string }>;
+    // Removemos props internas (size/variant/className) antes de repassar para o RACLink.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const {
+      className: _omitClassName,
+      size: _omitSize,
+      variant: _omitVariant,
+      style: _omitStyle,
+      children,
+      href,
+      ...linkProps
+    } = link;
+    return (
+      <RACLink
+        href={href}
+        {...linkProps}
+        className={classNames}
+        ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+      >
+        {children}
+      </RACLink>
+    );
+  }
 
-  return isAnchorProps(props) ? (
-    <RACLink
-      {...sharedProps}
-      className={classNames}
-      ref={ref as React.ForwardedRef<HTMLAnchorElement>}
-    >
-      {props.children}
-    </RACLink>
-  ) : (
+  const button = props as Extract<ButtonDangerProps, { href?: undefined }>;
+  // Removemos props internas (size/variant/className) antes de repassar para o RACButton.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const {
+    className: _omitClassName,
+    size: _omitSize,
+    variant: _omitVariant,
+    style: _omitStyle,
+    children,
+    href: _omitHref,
+    ...buttonProps
+  } = button;
+  return (
     <RACButton
-      {...sharedProps}
+      {...buttonProps}
       className={classNames}
       ref={ref as React.ForwardedRef<HTMLButtonElement>}
     >
-      {props.children}
+      {children}
     </RACButton>
   );
 });
-
-type ButtonBaseProps = {
-  type?: ComponentPropsWithoutRef<"button">["type"];
-  size?: "small" | "medium";
-  variant?:
-    | "primary"
-    | "neutral"
-    | "subtle"
-    | "danger-primary"
-    | "danger-subtle";
-} & AnchorOrButtonProps;
-
-function isAnchorProps(
-  props: ButtonBaseProps | ButtonDangerProps,
-): props is (ButtonBaseProps | ButtonDangerProps) &
-  ComponentPropsWithoutRef<typeof RACLink> {
-  return "href" in props;
-}
 
 export type ButtonGroupProps = React.ComponentPropsWithoutRef<"div"> & {
   align?: "start" | "end" | "center" | "justify" | "stack";
