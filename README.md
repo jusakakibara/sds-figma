@@ -10,8 +10,20 @@ Whether you’re looking to use SDS to start a new project, or are looking for e
 
 ## Resources
 
-- [Storybook](https://figma.github.io/sds/storybook)
-- [Figma Community File](https://www.figma.com/community/file/1380235722331273046/simple-design-system)
+- [Storybook](https://figma.github.io/sds/storybook) - Interactive component documentation
+- [Figma Community File](https://www.figma.com/community/file/1380235722331273046/simple-design-system) - Design file
+- [Complete Documentation](./docs/README.md) - Comprehensive guides and API reference
+
+## Documentation
+
+Explore our comprehensive documentation:
+
+- **[Getting Started Guide](./docs/QUICK-START.md)** - Setup, first components, and practical examples
+- **[API Reference](./docs/API.md)** - Complete API documentation for all components
+- **[Component Guide](./docs/COMPONENTS.md)** - Detailed component usage and patterns
+- **[Design Tokens](./docs/DESIGN-TOKENS.md)** - Theming, customization, and token reference
+- **[Types Reference](./docs/TYPES-REFERENCE.md)** - TypeScript types and interfaces
+- **[Contributing Guide](./docs/CONTRIBUTING.md)** - How to contribute to the project
 
 ## Setup
 
